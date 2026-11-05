@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="light">
+<html lang="ko" data-theme="light" data-locked>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -446,40 +446,7 @@
         rot: 0,
       },
       {
-        id: "roundTable",
-        ko: "",
-        en: "",
-        kind: "roundTable",
-        w: 80,
-        d: 80,
-        h: 73,
-        at: [290, 405],
-        rot: 0,
-      },
-      {
         id: "piece4",
-        ko: "",
-        en: "",
-        kind: "cafeChair",
-        w: 47,
-        d: 50,
-        h: 77,
-        at: [355, 405],
-        rot: 270,
-      },
-      {
-        id: "piece5",
-        ko: "",
-        en: "",
-        kind: "cafeChair",
-        w: 47,
-        d: 50,
-        h: 77,
-        at: [225, 405],
-        rot: 90,
-      },
-      {
-        id: "piece6",
         ko: "",
         en: "",
         kind: "liftTable",
@@ -491,7 +458,7 @@
         rot: 0,
       },
       {
-        id: "piece7",
+        id: "piece5",
         ko: "",
         en: "",
         kind: "chair",
@@ -502,7 +469,7 @@
         rot: 270,
       },
       {
-        id: "piece8",
+        id: "piece6",
         ko: "",
         en: "",
         kind: "monitor",
@@ -515,7 +482,7 @@
         rel: ["desk", 0.1, 0.15],
       },
       {
-        id: "piece9",
+        id: "piece7",
         ko: "",
         en: "",
         kind: "monitor",
@@ -528,7 +495,7 @@
         rel: ["desk", -0.535, 0],
       },
       {
-        id: "piece10",
+        id: "piece8",
         ko: "",
         en: "",
         kind: "laptop",
@@ -583,7 +550,7 @@
         rel: ["piece1", 0.17, 0],
       },
       {
-        id: "piece11",
+        id: "piece9",
         ko: "",
         en: "",
         kind: "tableLamp",
@@ -595,7 +562,7 @@
         rel: ["sideTable", -0.07, -0.07],
       },
       {
-        id: "piece12",
+        id: "piece10",
         ko: "",
         en: "",
         kind: "tableLamp",
@@ -619,7 +586,7 @@
         rel: ["workbench", 0, -0.28],
       },
       {
-        id: "piece13",
+        id: "piece11",
         ko: "",
         en: "",
         kind: "printer3d",
@@ -647,13 +614,16 @@
           FURN_DEFAULTS.find((p) => p.id === f.rel[0]),
         );
     const FURN_KEY = "apt3d-furniture-2";
+    const locked = "locked" in document.documentElement.dataset;
     const furn = FURN_DEFAULTS.map((f) => ({
       placed: true,
       ...f,
       at: [...f.at],
     }));
     try {
-      const saved = JSON.parse(localStorage.getItem(FURN_KEY) || "{}");
+      const saved = locked
+        ? {}
+        : JSON.parse(localStorage.getItem(FURN_KEY) || "{}");
       for (const f of furn) f.isNew = !saved[f.id];
       for (const f of furn)
         if (saved[f.id]) {
@@ -896,30 +866,29 @@
           p.id === (wallPaper[key] || (room === "bed" ? legacyPaper : "white")),
       ) || WALLPAPERS[0];
 
-    mats.m9 = M({ color: 0xd8ccb4, roughness: 0.95 });
     mats.sofa = M({ color: 0xe8e1d3, roughness: 1 });
-    mats.m10 = M({ color: 0xf1ece2, roughness: 1 });
-    mats.m11 = new THREE.MeshStandardMaterial({
+    mats.m9 = M({ color: 0xf1ece2, roughness: 1 });
+    mats.m10 = new THREE.MeshStandardMaterial({
       color: 0xd2b48a,
       roughness: 0.6,
       side: THREE.DoubleSide,
     });
-    mats.m12 = M({ color: 0x4a3b2e, roughness: 1 });
-    mats.m13 = M({ color: 0x6b5a45, roughness: 0.9 });
-    mats.m14 = M({ color: 0x3b6630, roughness: 0.7 });
-    mats.m15 = M({ color: 0x4f7f3c, roughness: 0.7 });
-    mats.m16 = M({ color: 0x8e9095, roughness: 0.95 });
-    mats.m17 = M({ color: 0xd8bf98, roughness: 0.55 });
-    mats.m18 = M({ color: 0x2b2e32, roughness: 0.4, metalness: 0.3 });
-    mats.m19 = M({ color: 0x6e4a32, roughness: 0.55 });
-    mats.m20 = M({ color: 0xa87a4f, roughness: 0.5 });
-    mats.m21 = M({ color: 0x141414, roughness: 0.3 });
-    mats.m22 = [
+    mats.m11 = M({ color: 0x4a3b2e, roughness: 1 });
+    mats.m12 = M({ color: 0x6b5a45, roughness: 0.9 });
+    mats.m13 = M({ color: 0x3b6630, roughness: 0.7 });
+    mats.m14 = M({ color: 0x4f7f3c, roughness: 0.7 });
+    mats.m15 = M({ color: 0x8e9095, roughness: 0.95 });
+    mats.m16 = M({ color: 0xd8bf98, roughness: 0.55 });
+    mats.m17 = M({ color: 0x2b2e32, roughness: 0.4, metalness: 0.3 });
+    mats.m18 = M({ color: 0x6e4a32, roughness: 0.55 });
+    mats.m19 = M({ color: 0xa87a4f, roughness: 0.5 });
+    mats.m20 = M({ color: 0x141414, roughness: 0.3 });
+    mats.m21 = [
       0xc9553a, 0x2f4d6b, 0xe3d6b8, 0x3c5a45, 0xd9a441, 0x1f2328, 0xb8b2a6,
       0x7a3b3b,
     ].map((color) => M({ color, roughness: 0.8 }));
-    mats.m23 = M({ color: 0xdccdb3, roughness: 0.6 });
-    mats.m24 = new THREE.MeshStandardMaterial({
+    mats.m22 = M({ color: 0xdccdb3, roughness: 0.6 });
+    mats.m23 = new THREE.MeshStandardMaterial({
       color: 0xd9b47c,
       emissive: 0xffb866,
       emissiveIntensity: 0.35,
@@ -946,15 +915,15 @@
       }, 256),
       roughness: 0.5,
     });
-    mats.m25 = M({ color: 0xf2f2f0, roughness: 0.45, metalness: 0.2 });
-    mats.m26 = [0x3d6e8f, 0xd9a441, 0x8a9a5b].map((color) =>
+    mats.m24 = M({ color: 0xf2f2f0, roughness: 0.45, metalness: 0.2 });
+    mats.m25 = [0x3d6e8f, 0xd9a441, 0x8a9a5b].map((color) =>
       M({ color, roughness: 0.6 }),
     );
-    mats.m27 = M({ color: 0x2f6b4a, roughness: 0.8 });
-    mats.m28 = M({ color: 0x2f5d8a, roughness: 0.4, metalness: 0.3 });
-    mats.m29 = M({ color: 0xf2c230, roughness: 0.5 });
-    mats.m30 = new THREE.MeshBasicMaterial({ color: 0xfff6e5 });
-    mats.m31 = M({
+    mats.m26 = M({ color: 0x2f6b4a, roughness: 0.8 });
+    mats.m27 = M({ color: 0x2f5d8a, roughness: 0.4, metalness: 0.3 });
+    mats.m28 = M({ color: 0xf2c230, roughness: 0.5 });
+    mats.m29 = new THREE.MeshBasicMaterial({ color: 0xfff6e5 });
+    mats.m30 = M({
       map: canvasTex((ctx, n) => {
         ctx.fillStyle = "rgba(239, 233, 222, 1)";
         ctx.fillRect(0, 0, n, n / 2);
@@ -965,17 +934,17 @@
       roughness: 0.9,
       side: THREE.DoubleSide,
     });
-    mats.m32 = M({ color: 0xeeeeec, roughness: 0.4 });
-    mats.m33 = M({
+    mats.m31 = M({ color: 0xeeeeec, roughness: 0.4 });
+    mats.m32 = M({
       color: 0x18222e,
       emissive: 0x2f4c68,
       emissiveIntensity: 0.55,
       roughness: 0.2,
     });
     mats.speaker = M({ color: 0x7a5236, roughness: 0.45 });
-    mats.m34 = M({ color: 0x2a2a2c, roughness: 1 });
-    mats.m35 = M({ color: 0xa88b6c, roughness: 0.6 });
-    mats.m36 = M({ color: 0xf3f1ec, roughness: 0.95 });
+    mats.m33 = M({ color: 0x2a2a2c, roughness: 1 });
+    mats.m34 = M({ color: 0xa88b6c, roughness: 0.6 });
+    mats.m35 = M({ color: 0xf3f1ec, roughness: 0.95 });
     function box(group, x1, y1, x2, y2, yb, yt, mat, shadow = true) {
       const w = Math.abs(X(x2) - X(x1)),
         d = Math.abs(Z(y2) - Z(y1)),
@@ -1411,8 +1380,8 @@
         Z(b.alongX ? b.line : mid),
       );
       pivot.rotation.y = b.alongX ? 0 : Math.PI / 2;
-      const mat = mats.m31.clone();
-      mat.map = mats.m31.map.clone();
+      const mat = mats.m30.clone();
+      mat.map = mats.m30.map.clone();
       mat.map.needsUpdate = true;
       const fabric = new THREE.Mesh(
         new THREE.BoxGeometry(len - 0.01, 1, 0.004),
@@ -1420,11 +1389,11 @@
       );
       const hem = new THREE.Mesh(
         new THREE.BoxGeometry(len - 0.01, 0.025, 0.012),
-        mats.m32,
+        mats.m31,
       );
       const cassette = new THREE.Mesh(
         new THREE.BoxGeometry(len, 0.08, 0.09),
-        mats.m32,
+        mats.m31,
       );
       cassette.position.y = b.hi + 0.04;
       for (const m of [fabric, hem, cassette]) {
@@ -1622,14 +1591,14 @@
       wPart(29, 212, 89, 272, 0.015, 0.815, mats.fridge);
       for (const y of [216, 268])
         for (const x of [33, 85])
-          wPart(x - 2, y - 2, x + 2, y + 2, 0, 0.015, mats.m18);
+          wPart(x - 2, y - 2, x + 2, y + 2, 0, 0.015, mats.m17);
       wPart(89, 213, 89.4, 271, 0.69, 0.81, mats.cabinet);
       wPart(89.4, 216, 89.8, 232, 0.72, 0.76, mats.counterTop);
       wPart(89.4, 251, 89.8, 267, 0.72, 0.785, mats.cooktop);
       wPart(89, 260, 89.3, 269, 0.07, 0.15, mats.counterTop);
       for (const [r, t, mat, y, py] of [
         [0.205, 0.012, mats.cooktop, 0.4, 242],
-        [0.17, 0.02, mats.m21, 0.4, 242],
+        [0.17, 0.02, mats.m20, 0.4, 242],
         [0.035, 0.03, mats.porcelain, 0.75, 241],
       ]) {
         const disc = new THREE.Mesh(
@@ -1652,7 +1621,7 @@
       );
       for (const y of [0.83, 0.93])
         Object.assign(
-          box(g, 73, 532, 75, 537, y, y + 0.03, mats.m18).userData,
+          box(g, 73, 532, 75, 537, y, y + 0.03, mats.m17).userData,
           mw,
         );
       cyl(g, 248, 147, 16, 0, 0.8, mats.porcelain);
@@ -1674,12 +1643,12 @@
         if (m) Object.assign(m.userData, shower);
       box(g, 480, 395, 500, 480, 1.95, 2.25, mats.fridge).userData.label =
         "에어컨 Air conditioner (bedroom)";
-      box(g, 500, 400, 501, 475, 1.97, 2.0, mats.m18, false);
+      box(g, 500, 400, 501, 475, 1.97, 2.0, mats.m17, false);
       box(g, 451, 430, 471, 515, 1.95, 2.25, mats.fridge).userData.label =
         "에어컨 Air conditioner (living room)";
-      box(g, 450, 435, 451, 510, 1.97, 2.0, mats.m18, false);
+      box(g, 450, 435, 451, 510, 1.97, 2.0, mats.m17, false);
       box(g, 370, 534, 450, 565, 0.02, 0.62, mats.m1);
-      box(g, 384, 565, 436, 568, 0.1, 0.54, mats.m18, false);
+      box(g, 384, 565, 436, 568, 0.1, 0.54, mats.m17, false);
       box(g, 891, 115, 897, 121, 0, wallH, mats.m2);
       const meterY = Math.min(1.3, wallH - 0.4);
       box(g, 866, 92, 897, 112, meterY, meterY + 0.3, mats.m3);
@@ -1761,10 +1730,10 @@
     function addTurntable(g, x, y, z) {
       const bodyH = 0.13,
         y0 = y + bodyH;
-      part(g, x, y + bodyH / 2, z, 0.36, bodyH, 0.305, mats.m20);
+      part(g, x, y + bodyH / 2, z, 0.36, bodyH, 0.305, mats.m19);
       const platter = new THREE.Mesh(
         new THREE.CylinderGeometry(0.13, 0.13, 0.015, 40),
-        mats.m21,
+        mats.m20,
       );
       platter.position.set(x - 0.04, y0 + 0.0075, z - 0.02);
       platter.castShadow = true;
@@ -1785,7 +1754,7 @@
       const m = new THREE.Group();
       m.position.set(x, y, z);
       m.rotation.y = rotY;
-      part(m, 0, lift + ht / 2, 0, w, ht, 0.022, mats.m18);
+      part(m, 0, lift + ht / 2, 0, w, ht, 0.022, mats.m17);
       part(
         m,
         0,
@@ -1794,7 +1763,7 @@
         w - 0.02,
         ht - 0.02,
         0.002,
-        mats.m33,
+        mats.m32,
       );
       part(
         m,
@@ -1804,9 +1773,9 @@
         0.05,
         lift + ht / 2,
         0.03,
-        mats.m18,
+        mats.m17,
       );
-      part(m, 0, 0.006, 0.02, 0.24, 0.012, 0.19, mats.m18);
+      part(m, 0, 0.006, 0.02, 0.24, 0.012, 0.19, mats.m17);
       g.add(m);
     }
     function addLaptop(g, x, y, z, rotY) {
@@ -1822,7 +1791,7 @@
       lid.position.set(0, 0.0168, 0.124);
       lid.rotation.x = 0.55;
       part(lid, 0, 0.118, 0, 0.356, 0.236, 0.006, mats.steel);
-      part(lid, 0, 0.12, -0.0035, 0.345, 0.224, 0.001, mats.m33);
+      part(lid, 0, 0.12, -0.0035, 0.345, 0.224, 0.001, mats.m32);
       tilt.add(lid);
       m.add(tilt);
       g.add(m);
@@ -1836,15 +1805,15 @@
       g.add(m);
     }
     function addMouse(g, x, y, z) {
-      part(g, x, y + 0.016, z, 0.084, 0.032, 0.125, mats.m18);
-      part(g, x + 0.004, y + 0.04, z + 0.008, 0.066, 0.017, 0.09, mats.m18);
+      part(g, x, y + 0.016, z, 0.084, 0.032, 0.125, mats.m17);
+      part(g, x + 0.004, y + 0.04, z + 0.008, 0.066, 0.017, 0.09, mats.m17);
     }
     function addTableLamp(g, style) {
       const rattan = style === "style2";
       const [br, bh, sl, sr, sh, sy] = rattan
         ? [0.06, 0.02, 0.24, [0.05, 0.1], 0.17, 0.315]
         : [0.065, 0.03, 0.3, [0.1, 0.12], 0.16, 0.36];
-      const wood = rattan ? mats.m18 : mats.m20;
+      const wood = rattan ? mats.m17 : mats.m19;
       const base = new THREE.Mesh(
         new THREE.CylinderGeometry(br, br + 0.005, bh, 24),
         wood,
@@ -1862,7 +1831,7 @@
       stem.position.y = bh + sl / 2 - 0.01;
       const shade = new THREE.Mesh(
         new THREE.CylinderGeometry(sr[0], sr[1], sh, 28, 1, true),
-        rattan ? mats.m24 : mats.m7,
+        rattan ? mats.m23 : mats.m7,
       );
       shade.position.y = sy;
       for (const m of [base, stem, shade]) {
@@ -1888,7 +1857,7 @@
           0.008,
           0.315,
           0.315,
-          mats.m22[(i + k0) % mats.m22.length],
+          mats.m21[(i + k0) % mats.m21.length],
         );
     }
     function addBooks(g, x0, y, n, z = 0, k0 = 0) {
@@ -1904,7 +1873,7 @@
           t,
           bh,
           0.15 + ((i + k0) % 2) * 0.03,
-          mats.m22[(i * 3 + k0) % mats.m22.length],
+          mats.m21[(i * 3 + k0) % mats.m21.length],
         );
         x += t + 0.002;
       }
@@ -1916,7 +1885,7 @@
         h = f.shownH / 100,
         top = 0.025;
       if (f.kind === "desk") {
-        part(g, 0, h - top / 2, 0, L, top, D, mats.m17);
+        part(g, 0, h - top / 2, 0, L, top, D, mats.m16);
         for (const s of [-1, 1]) {
           const lx = s * (L / 2 - 0.16);
           const split = Math.min(0.6, h - top - 0.06);
@@ -1928,7 +1897,7 @@
             0.07,
             split - 0.04,
             0.05,
-            mats.m18,
+            mats.m17,
           );
           part(
             g,
@@ -1938,20 +1907,20 @@
             0.055,
             h - top - split,
             0.04,
-            mats.m18,
+            mats.m17,
           );
-          part(g, lx, 0.02, 0, 0.07, 0.04, D * 0.92, mats.m18);
-          part(g, lx, h - top - 0.02, 0, 0.06, 0.03, D * 0.85, mats.m18);
+          part(g, lx, 0.02, 0, 0.07, 0.04, D * 0.92, mats.m17);
+          part(g, lx, h - top - 0.02, 0, 0.06, 0.03, D * 0.85, mats.m17);
         }
-        part(g, 0, h - top - 0.045, 0, L - 0.32, 0.05, 0.03, mats.m18);
+        part(g, 0, h - top - 0.045, 0, L - 0.32, 0.05, 0.03, mats.m17);
       } else if (f.kind === "liftTable") {
         const legX = 0.4665,
           tT = 0.018,
           split = Math.min(0.3, h - tT - 0.06);
-        part(g, 0, h - tT / 2, 0, L, tT, D, mats.m23);
+        part(g, 0, h - tT / 2, 0, L, tT, D, mats.m22);
         for (const s of [-1, 1]) {
           const lx = s * legX;
-          part(g, lx, 0.015, 0, 0.06, 0.03, 0.55, mats.m25);
+          part(g, lx, 0.015, 0, 0.06, 0.03, 0.55, mats.m24);
           part(
             g,
             lx,
@@ -1960,7 +1929,7 @@
             0.07,
             split - 0.03,
             0.05,
-            mats.m25,
+            mats.m24,
           );
           part(
             g,
@@ -1970,11 +1939,11 @@
             0.055,
             h - tT - split,
             0.04,
-            mats.m25,
+            mats.m24,
           );
-          part(g, lx, h - tT - 0.012, 0, 0.05, 0.024, D * 0.8, mats.m25);
+          part(g, lx, h - tT - 0.012, 0, 0.05, 0.024, D * 0.8, mats.m24);
         }
-        part(g, 0, h - tT - 0.035, 0, 2 * legX, 0.035, 0.03, mats.m25);
+        part(g, 0, h - tT - 0.035, 0, 2 * legX, 0.035, 0.03, mats.m24);
         part(
           g,
           0.35,
@@ -1983,7 +1952,7 @@
           0.08,
           0.02,
           0.05,
-          mats.m18,
+          mats.m17,
         );
       } else if (f.kind === "monitor") {
         addMonitor(
@@ -2006,7 +1975,7 @@
         addTurntable(g, 0, 0, 0);
       } else if (f.kind === "speaker") {
         part(g, 0, 0.081, 0, 0.25, 0.162, 0.179, mats.speaker);
-        part(g, 0, 0.081, 0.0905, 0.23, 0.142, 0.002, mats.m34);
+        part(g, 0, 0.081, 0.0905, 0.23, 0.142, 0.002, mats.m33);
         const knob = new THREE.Mesh(
           new THREE.CylinderGeometry(0.018, 0.018, 0.012, 20),
           mats.steel,
@@ -2020,7 +1989,7 @@
           const a = (k * 2 * Math.PI) / 5;
           const spoke = new THREE.Mesh(
             new THREE.BoxGeometry(0.3, 0.035, 0.045),
-            mats.m18,
+            mats.m17,
           );
           spoke.position.set(Math.cos(a) * 0.15, 0.08, Math.sin(a) * 0.15);
           spoke.rotation.y = -a;
@@ -2034,30 +2003,30 @@
             0.05,
             0.06,
             0.05,
-            mats.m18,
+            mats.m17,
           );
         }
-        part(g, 0, 0.27, 0, 0.05, 0.36, 0.05, mats.m18);
+        part(g, 0, 0.27, 0, 0.05, 0.36, 0.05, mats.m17);
         part(g, 0, 0.47, 0.02, 0.5, 0.07, 0.48, mats.m4);
         for (const sx of [-1, 1]) {
-          part(g, sx * 0.27, 0.57, 0, 0.04, 0.16, 0.04, mats.m18);
+          part(g, sx * 0.27, 0.57, 0, 0.04, 0.16, 0.04, mats.m17);
           part(g, sx * 0.27, 0.66, 0.04, 0.07, 0.03, 0.28, mats.m4);
         }
         const back = new THREE.Group();
         back.position.set(0, 0.52, -0.23);
         back.rotation.x = -0.12;
         part(back, 0, 0.3, 0, 0.46, 0.56, 0.04, mats.m4);
-        part(back, 0, 0.1, -0.03, 0.06, 0.2, 0.03, mats.m18);
+        part(back, 0, 0.1, -0.03, 0.06, 0.2, 0.03, mats.m17);
         part(back, 0, 0.68, 0, 0.3, 0.12, 0.05, mats.m4);
-        part(back, 0, 0.6, -0.02, 0.04, 0.1, 0.03, mats.m18);
+        part(back, 0, 0.6, -0.02, 0.04, 0.1, 0.03, mats.m17);
         g.add(back);
       } else if (f.kind === "bed") {
         const base = 0.2,
           [mD, mL] = f.mattress.map((cm) => cm / 100);
-        part(g, 0.02, base / 2, 0, L - 0.04, base, D, mats.m35);
-        part(g, -L / 2 + 0.03, 0.5, 0, 0.06, 1.0, D, mats.m35);
+        part(g, 0.02, base / 2, 0, L - 0.04, base, D, mats.m34);
+        part(g, -L / 2 + 0.03, 0.5, 0, 0.06, 1.0, D, mats.m34);
         part(g, 0.02, base + (h - base) / 2, 0, mL, h - base, mD, mats.m5);
-        part(g, -L / 2 + 0.32, h + 0.06, 0, 0.4, 0.12, 0.62, mats.m16);
+        part(g, -L / 2 + 0.32, h + 0.06, 0, 0.4, 0.12, 0.62, mats.m15);
       } else if (f.kind === "plant") {
         const add = (geo, mat, x, y, z) => {
           const m = new THREE.Mesh(geo, mat);
@@ -2075,14 +2044,14 @@
         );
         add(
           new THREE.CylinderGeometry(0.155, 0.155, 0.01, 24),
-          mats.m12,
+          mats.m11,
           0,
           0.415,
           0,
         );
         add(
           new THREE.CylinderGeometry(0.018, 0.025, h * 0.7, 8),
-          mats.m13,
+          mats.m12,
           0,
           0.42 + h * 0.35,
           0,
@@ -2094,7 +2063,7 @@
             r = 0.1 + 0.16 * Math.sin(Math.PI * Math.min(1, t * 1.2));
           const leaf = add(
             new THREE.SphereGeometry(1, 10, 6),
-            i % 3 ? mats.m14 : mats.m15,
+            i % 3 ? mats.m13 : mats.m14,
             Math.cos(a) * r,
             0.75 + t * (h - 0.85),
             -Math.sin(a) * r,
@@ -2112,14 +2081,14 @@
         };
         add(
           new THREE.CylinderGeometry(0.12, 0.13, 0.025, 24),
-          mats.m18,
+          mats.m17,
           0,
           0.0125,
           0,
         );
         add(
           new THREE.CylinderGeometry(0.01, 0.01, h - 0.05, 8),
-          mats.m18,
+          mats.m17,
           0,
           h / 2,
           0,
@@ -2138,7 +2107,7 @@
         } else {
           const head = add(
             new THREE.CylinderGeometry(0.08, 0.08, 0.05, 24),
-            mats.m18,
+            mats.m17,
             0,
             h - 0.1,
             0,
@@ -2175,7 +2144,7 @@
             inner / 2 - 0.01,
             seat - base,
             D - back,
-            mats.m10,
+            mats.m9,
           );
           part(
             g,
@@ -2185,7 +2154,7 @@
             inner / 2 - 0.01,
             h - base,
             back,
-            mats.m10,
+            mats.m9,
           );
         }
       } else if (f.kind === "sideTable") {
@@ -2201,13 +2170,13 @@
               leg,
               tH - top,
               leg,
-              mats.m18,
+              mats.m17,
             );
-        part(g, 0, tH - top / 2, 0, L, top, D, mats.m19);
-        part(g, 0, 0.09, 0, L - 0.02, 0.018, D - 0.02, mats.m19);
+        part(g, 0, tH - top / 2, 0, L, top, D, mats.m18);
+        part(g, 0, 0.09, 0, L - 0.02, 0.018, D - 0.02, mats.m18);
         addBooks(g, -0.16, 0.099, 9, 0.02, 1);
-        part(g, 0.08, tH + 0.015, 0.06, 0.2, 0.03, 0.14, mats.m22[1]);
-        part(g, 0.085, tH + 0.04, 0.055, 0.17, 0.02, 0.12, mats.m22[2]);
+        part(g, 0.08, tH + 0.015, 0.06, 0.2, 0.03, 0.14, mats.m21[1]);
+        part(g, 0.085, tH + 0.04, 0.055, 0.17, 0.02, 0.12, mats.m21[2]);
       } else if (f.kind === "workbench") {
         const tH = 0.9;
         for (const sx of [-1, 1])
@@ -2220,7 +2189,7 @@
               0.04,
               tH,
               0.04,
-              mats.m25,
+              mats.m24,
             );
         for (const y of [tH - 0.07, 0.1])
           for (const sz of [-1, 1])
@@ -2232,24 +2201,24 @@
               L - 0.08,
               0.05,
               0.02,
-              mats.m25,
+              mats.m24,
             );
-        part(g, 0, tH - 0.009, 0, L, 0.018, D, mats.m11);
-        part(g, 0, 0.134, 0, L - 0.08, 0.018, D - 0.04, mats.m11);
+        part(g, 0, tH - 0.009, 0, L, 0.018, D, mats.m10);
+        part(g, 0, 0.134, 0, L - 0.08, 0.018, D - 0.04, mats.m10);
         [-0.335, -0.07].forEach((x, i) =>
-          part(g, x, 0.243, 0.02, 0.26, 0.2, 0.36, mats.m26[i]),
+          part(g, x, 0.243, 0.02, 0.26, 0.2, 0.36, mats.m25[i]),
         );
-        part(g, -0.05, tH + 0.002, 0.03, 0.55, 0.004, 0.4, mats.m27);
-        part(g, -0.4, tH + 0.05, D / 2 - 0.08, 0.12, 0.1, 0.12, mats.m28);
+        part(g, -0.05, tH + 0.002, 0.03, 0.55, 0.004, 0.4, mats.m26);
+        part(g, -0.4, tH + 0.05, D / 2 - 0.08, 0.12, 0.1, 0.12, mats.m27);
         part(g, -0.4, tH + 0.11, D / 2 - 0.08, 0.16, 0.025, 0.03, mats.steel);
       } else if (f.kind === "printer3d") {
         const pw = 0.392,
           pd = 0.406,
           ph = 0.478;
-        part(g, 0, 0.04, 0, pw, 0.08, pd, mats.m18);
+        part(g, 0, 0.04, 0, pw, 0.08, pd, mats.m17);
         for (const sx of [-1, 1])
-          part(g, sx * (pw / 2 - 0.01), ph / 2, 0, 0.02, ph, pd, mats.m18);
-        part(g, 0, ph / 2, -pd / 2 + 0.01, pw, ph, 0.02, mats.m18);
+          part(g, sx * (pw / 2 - 0.01), ph / 2, 0, 0.02, ph, pd, mats.m17);
+        part(g, 0, ph / 2, -pd / 2 + 0.01, pw, ph, 0.02, mats.m17);
         part(g, 0, ph - 0.01, 0, pw - 0.04, 0.02, pd - 0.02, mats.glass);
         part(
           g,
@@ -2263,7 +2232,7 @@
         );
         part(g, 0, 0.13, 0, 0.27, 0.008, 0.27, mats.steel);
         part(g, 0.05, 0.4, -0.02, 0.07, 0.07, 0.06, mats.porcelain);
-        part(g, -0.1, 0.045, pd / 2 + 0.002, 0.11, 0.06, 0.004, mats.m33);
+        part(g, -0.1, 0.045, pd / 2 + 0.002, 0.11, 0.06, 0.004, mats.m32);
       } else if (f.kind === "pegboard") {
         const pb0 = 1.0,
           pb1 = 1.8,
@@ -2272,11 +2241,11 @@
         part(g, 0, (pb0 + pb1) / 2, 0, L, pb1 - pb0, 0.012, mats.pegboard);
         const tool = (x, y, sx, sy, sz, mat, out = 0) =>
           part(g, x, y, fz + out + sz / 2, sx, sy, sz, mat);
-        tool(-0.4, 1.36, 0.03, 0.3, 0.025, mats.m20);
+        tool(-0.4, 1.36, 0.03, 0.3, 0.025, mats.m19);
         tool(-0.4, 1.52, 0.12, 0.035, 0.03, mats.steel);
         tool(-0.22, 1.42, 0.1, 0.38, 0.003, mats.steel);
-        tool(-0.22, 1.66, 0.1, 0.1, 0.025, mats.m22[0]);
-        tool(0, 1.62, 0.24, 0.02, 0.06, mats.m18);
+        tool(-0.22, 1.66, 0.1, 0.1, 0.025, mats.m21[0]);
+        tool(0, 1.62, 0.24, 0.02, 0.06, mats.m17);
         for (let k = 0; k < 5; k++) {
           const x = -0.09 + k * 0.045;
           tool(
@@ -2285,7 +2254,7 @@
             0.025,
             0.09,
             0.025,
-            mats.m22[(k * 3) % mats.m22.length],
+            mats.m21[(k * 3) % mats.m21.length],
             0.018,
           );
           tool(x, 1.53, 0.006, 0.16, 0.006, mats.steel, 0.028);
@@ -2294,13 +2263,13 @@
           const len = 0.14 + k * 0.025;
           tool(-0.09 + k * 0.045, 1.4 - len / 2, 0.02, len, 0.006, mats.steel);
         }
-        tool(0.34, 1.72, 0.075, 0.075, 0.04, mats.m29);
-        tool(0.32, 1.12, 0.2, 0.015, 0.07, mats.m25);
+        tool(0.34, 1.72, 0.075, 0.075, 0.04, mats.m28);
+        tool(0.32, 1.12, 0.2, 0.015, 0.07, mats.m24);
         [0.27, 0.37].forEach((x, i) =>
-          tool(x, 1.16, 0.07, 0.065, 0.06, mats.m26[i], 0.005),
+          tool(x, 1.16, 0.07, 0.065, 0.06, mats.m25[i], 0.005),
         );
-        tool(0, 1.825, L - 0.06, 0.03, 0.05, mats.m18);
-        part(g, 0, 1.808, fz + 0.03, L - 0.1, 0.004, 0.03, mats.m30);
+        tool(0, 1.825, L - 0.06, 0.03, 0.05, mats.m17);
+        part(g, 0, 1.808, fz + 0.03, L - 0.1, 0.004, 0.03, mats.m29);
         const light = new THREE.PointLight(0xfff1dc, 0.5, 2.5, 2);
         light.position.set(0, 1.75, 0.28);
         g.add(light);
@@ -2316,9 +2285,9 @@
           crank.rotation.x = Math.PI / 2;
           crank.position.set(-0.08, 0.2, s * 0.135);
           g.add(crank);
-          part(g, -0.16, 0.12, s * 0.19, 0.1, 0.03, 0.08, mats.m18);
+          part(g, -0.16, 0.12, s * 0.19, 0.1, 0.03, 0.08, mats.m17);
         }
-        part(g, 0.14, (0.45 + h) / 2, 0, 0.04, h - 0.45, 0.04, mats.m18);
+        part(g, 0.14, (0.45 + h) / 2, 0, 0.04, h - 0.45, 0.04, mats.m17);
         part(g, 0.14, h + 0.03, 0, 0.28, 0.06, 0.24, mats.m4);
       } else if (f.kind === "nightstand") {
         const tH = 0.53,
@@ -2337,7 +2306,7 @@
             );
         part(g, 0, tH - top / 2, 0, L, top, D, mats.oak);
         part(g, 0, 0.12, 0, L - 2 * leg, 0.018, D - 2 * leg, mats.oak);
-        part(g, 0.06, tH + 0.012, 0.07, 0.19, 0.024, 0.13, mats.m22[3]);
+        part(g, 0.06, tH + 0.012, 0.07, 0.19, 0.024, 0.13, mats.m21[3]);
       } else if (f.kind === "lpShelf") {
         const t = 0.039,
           ti = 0.016,
@@ -2345,9 +2314,9 @@
         const cw = (L - 2 * t - (cols - 1) * ti) / cols,
           ch = (h - 2 * t - (rows - 1) * ti) / rows;
         for (const sx of [-1, 1])
-          part(g, sx * (L / 2 - t / 2), h / 2, 0, t, h, D, mats.m23);
+          part(g, sx * (L / 2 - t / 2), h / 2, 0, t, h, D, mats.m22);
         for (const y of [t / 2, h - t / 2])
-          part(g, 0, y, 0, L - 2 * t, t, D, mats.m23);
+          part(g, 0, y, 0, L - 2 * t, t, D, mats.m22);
         for (let c = 1; c < cols; c++)
           part(
             g,
@@ -2357,7 +2326,7 @@
             ti,
             h - 2 * t,
             D,
-            mats.m23,
+            mats.m22,
           );
         for (let r = 1; r < rows; r++)
           part(
@@ -2368,7 +2337,7 @@
             L - 2 * t,
             ti,
             D,
-            mats.m23,
+            mats.m22,
           );
         for (let r = 0; r < rows; r++)
           for (let c = 0; c < cols; c++) {
@@ -2378,62 +2347,6 @@
             if ((r + c) % 2) addBooks(g, x0, y, Math.floor(cw / 0.04), 0, n);
             else addRecords(g, x0, y, Math.floor(cw / 0.013), n);
           }
-      } else if (f.kind === "roundTable") {
-        const disc = (r, t, y, mat) => {
-          const m = new THREE.Mesh(
-            new THREE.CylinderGeometry(r, r, t, 48),
-            mat,
-          );
-          m.position.y = y;
-          m.castShadow = m.receiveShadow = true;
-          g.add(m);
-        };
-        disc(L / 2, top, h - top / 2, mats.m6);
-        disc(0.035, h - top - 0.02, (h - top) / 2, mats.m6);
-        disc(0.24, 0.02, 0.01, mats.m6);
-      } else if (f.kind === "cafeChair") {
-        const seat = 0.465,
-          leg = 0.018;
-        for (const sx of [-1, 1])
-          for (const sz of [-1, 1])
-            part(
-              g,
-              sx * 0.19,
-              (seat - 0.03) / 2,
-              sz * 0.19,
-              leg,
-              seat - 0.03,
-              leg,
-              mats.steel,
-            );
-        part(g, 0, seat - 0.02, 0.01, 0.42, 0.04, 0.42, mats.m9);
-        for (const sx of [-1, 1])
-          part(
-            g,
-            sx * 0.19,
-            (seat + h - 0.05) / 2,
-            -0.2,
-            leg,
-            h - 0.05 - seat,
-            leg,
-            mats.steel,
-          );
-        const back = new THREE.Mesh(
-          new THREE.CylinderGeometry(
-            0.42,
-            0.42,
-            0.15,
-            24,
-            1,
-            true,
-            Math.PI - 0.55,
-            1.1,
-          ),
-          mats.m11,
-        );
-        back.position.set(0, h - 0.09, 0.2);
-        back.castShadow = true;
-        g.add(back);
       }
       g.rotation.y = (f.rot * Math.PI) / 180;
       g.position.set(X(f.at[0]), baseY(f), Z(f.at[1]));
@@ -2473,6 +2386,7 @@
     }
     function furnUnder(e) {
       pointerRay(e);
+      if (locked) return null;
       const hit = raycaster.intersectObjects(furnGroup.children, true)[0];
       if (!hit) return null;
       let o = hit.object;
@@ -2507,7 +2421,6 @@
         case "workbench":
           return [0.9, 0.143];
         case "lpShelf":
-        case "roundTable":
           return [o.h / 100];
         case "sideTable":
           return [0.55];
@@ -3101,7 +3014,7 @@
     if (sofa.isNew)
       for (const ids of [
         ["desk", "chair"],
-        ["roundTable", "piece4", "piece5", "plant"],
+        ["plant"],
       ]) {
         const group = furn.filter((f) => f.placed && ids.includes(f.id));
         if (
@@ -3118,19 +3031,6 @@
     const side = furn.find((f) => f.id === "sideTable");
     if (side.isNew && !sofa.isNew && sofa.at[0] === 224 && sofa.at[1] === 571)
       sofa.at = [214, 571];
-    const shelf = furn.find((f) => f.id === "piece1"),
-      cafe = furn.filter(
-        (f) =>
-          f.placed && ["roundTable", "piece4", "piece5"].includes(f.id),
-      );
-    if (
-      shelf.isNew &&
-      cafe.some((f) => overlaps(footprint(f, f.at), footprint(shelf, shelf.at)))
-    )
-      for (const f of cafe) {
-        const d = FURN_DEFAULTS.find((x) => x.id === f.id);
-        Object.assign(f, { at: [...d.at], rot: d.rot });
-      }
     for (const f of furn)
       if (f.isNew && f.rel) {
         const p = furn.find((o) => o.id === f.rel[0]);

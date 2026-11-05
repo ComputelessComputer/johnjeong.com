@@ -1,7 +1,8 @@
 // Builds the public copy of the apartment model at public/home/apartment.html.
 // The source names every piece of furniture by brand and model, so this strips
 // names, labels, notes and comments, swaps telling ids, lamp styles and material
-// names for generic ones, and hides the hover tooltip and right-click menus.
+// names for generic ones, hides the hover tooltip and right-click menus, and
+// locks furniture in place.
 //
 // Usage: bun run scripts/build-home-model.ts <path to apartment-3d.html>
 
@@ -45,7 +46,7 @@ materials.forEach((name, i) => {
 });
 
 const head =
-  '<!doctype html>\n<html lang="ko" data-theme="light">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n';
+  '<!doctype html>\n<html lang="ko" data-theme="light" data-locked>\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n';
 const hideLabels = "#tip, #wall-menu { display: none !important; }\n";
 
 html = html
