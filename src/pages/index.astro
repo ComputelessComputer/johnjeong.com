@@ -1,12 +1,6 @@
 ---
-import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Header from "../components/Header.astro";
-import { isPublishedEssay } from "../lib/essays";
-
-const writings = (await getCollection("essays", isPublishedEssay)).sort(
-  (a, b) => b.data.created_at.getTime() - a.data.created_at.getTime(),
-);
 ---
 
 <Base
@@ -24,29 +18,7 @@ const writings = (await getCollection("essays", isPublishedEssay)).sort(
     <p>
       I like building software that is simple, legible, and built to last.
     </p>
-    <p>
-      This site is where I keep writings, lessons, inspirations, and a few photos.
-    </p>
-  </section>
-
-  <section id="writings" aria-label="Writings">
-    <ul>
-      {
-        writings.map((essay) => (
-          <li style="margin-bottom: 1rem;">
-            <a href={`/essays/${essay.id}`}>{essay.data.title}</a>
-            <br />
-            <small style="color: #666;">
-              {essay.data.created_at.toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })}
-            </small>
-          </li>
-        ))
-      }
-    </ul>
+    <p>This site is where I keep writings and a few photos.</p>
   </section>
 
   <section class="elsewhere" aria-labelledby="elsewhere-title">
