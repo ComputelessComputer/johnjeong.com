@@ -8,17 +8,17 @@
     },
     {
       "source": "/essays",
-      "destination": "/#writings",
+      "destination": "/writings",
       "permanent": false
     },
     {
       "source": "/essays/en",
-      "destination": "/#writings",
+      "destination": "/writings",
       "permanent": false
     },
     {
       "source": "/essays/ko",
-      "destination": "/#writings",
+      "destination": "/writings",
       "permanent": false
     }
   ]
