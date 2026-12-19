@@ -5,6 +5,21 @@
       "source": "/cal",
       "destination": "https://cal.com/john.jeong/yo",
       "permanent": false
+    },
+    {
+      "source": "/essays",
+      "destination": "/#writings",
+      "permanent": false
+    },
+    {
+      "source": "/essays/en",
+      "destination": "/#writings",
+      "permanent": false
+    },
+    {
+      "source": "/essays/ko",
+      "destination": "/#writings",
+      "permanent": false
     }
   ]
 }
